@@ -1,10 +1,10 @@
 import { Component,signal,input } from '@angular/core';
 import { IProduct } from './product.model';
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, NgClass } from '@angular/common';
 
 @Component({
   selector: 'bot-product-details',
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, NgClass],
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.css',
 })
@@ -21,5 +21,9 @@ export class ProductDetailsComponent {
   {
     setTimeout(()=>this.availableInventory.update((p)=>p-1),100);
     console.log(event);
+  }
+  getPriceClasses()
+  {
+    return {strikethrough:this.product().discount>0};
   }
 }

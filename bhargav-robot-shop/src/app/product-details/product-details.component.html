@@ -1,6 +1,7 @@
- <div class="product">
-            <img [src]="getImageUrl(product())" [alt]="product().name"/>
+
             <div class="details">
+                
+            <img [src]="getImageUrl(product())" [alt]="product().name"/>
                 <div>
                     <h2>{{product().name}} </h2>
                     <p>{{product().description}} </p>
@@ -9,12 +10,11 @@
                 </div>
             </div>
             <div class="price">
+                <p [ngClass]="getPriceClasses()">{{product().price | currency}}</p>
                 @if (product().discount>0) {
-                    
-                <p>{{product().price | currency}}</p>
-                } @else {
-                <p>{{product().price *(1-product().discount) | currency}} (sale)</p>
-                }
+
+                  <p>{{product().price *(1-product().discount) | currency}} </p>
+                
+                } 
                 <button class="cta" (click)="addToCart( $event)">Buy</button>
             </div>
-        </div>
