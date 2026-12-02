@@ -1,6 +1,7 @@
-import { Component,signal,input } from '@angular/core';
+import { Component,signal,input, Inject, inject } from '@angular/core';
 import { IProduct } from '../product-details/product.model';
 import { CurrencyPipe, NgClass } from '@angular/common';
+import { CartService } from '../cart.service';
 
 @Component({
   selector: 'bot-cart-item',
@@ -9,6 +10,7 @@ import { CurrencyPipe, NgClass } from '@angular/common';
   styleUrl: './cart-item.component.css',
 })
 export class CartItemComponent {
+  private cartService = inject(CartService);
   product = input.required<IProduct>();
 
   
@@ -18,7 +20,7 @@ export class CartItemComponent {
   }
   removeFromCart()
   {
-   
+    this.cartService.removeFromCart(this.product());
   }
   getPriceClasses()
   {

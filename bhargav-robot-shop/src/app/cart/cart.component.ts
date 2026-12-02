@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject, Signal } from '@angular/core';
 import { CartItemComponent } from '../cart-item/cart-item.component';
 import { IProduct } from '../product-details/product.model';
 import allProducts from '../products.json';
+import { CartService } from '../cart.service';
 
 @Component({
   selector: 'bot-cart',
@@ -10,5 +11,6 @@ import allProducts from '../products.json';
   styleUrl: './cart.component.css',
 })
 export class CartComponent {
-  cartItems: IProduct[] = [allProducts[2], allProducts[4]];
+  private cartService = inject(CartService);
+  cartItems: Signal<IProduct[]> = this.cartService.cart;
 }
