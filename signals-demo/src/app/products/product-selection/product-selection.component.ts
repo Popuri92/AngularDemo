@@ -1,4 +1,4 @@
-import { Component, effect, signal } from '@angular/core';
+import { Component, computed, effect, linkedSignal, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ProductData } from '../product-data';
 import { Product } from '../product';
@@ -14,8 +14,18 @@ export class ProductSelectionComponent {
 
   pageTitle = 'Product Selection';
   selectedProduct = signal<Product | undefined>(undefined);
-  quantity = signal(1);
+
+  quantity = linkedSignal({
+    source: this.selectedProduct,
+    computation: p => 1
+  });
+
   products = signal(ProductData.products);
+
+  total = computed(() =>(this.selectedProduct()?.price ?? 0) * this.quantity() );
+  color = computed(()=>this.total()>200?'green':'blue');
+
+
   onIncrease()
   {
     //this.quantity.set(5);
