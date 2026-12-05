@@ -3,10 +3,11 @@ import { FormsModule } from '@angular/forms';
 import { Product } from '../product';
 import { CurrencyPipe } from '@angular/common';
 import { ProductService } from '../product.service';
+import { ReviewListComponent } from '../../reviews/review-list/review-list.component';
 
 @Component({
   selector: 'app-product-selection',
-  imports: [FormsModule,CurrencyPipe],
+  imports: [FormsModule,CurrencyPipe,ReviewListComponent],
   templateUrl: './product-selection.component.html',
   styleUrl: './product-selection.component.css',
 })
@@ -15,7 +16,7 @@ export class ProductSelectionComponent {
   pageTitle = 'Product Selection';
   private productService = inject(ProductService);
 
-  selectedProduct = signal<Product | undefined>(undefined);
+  selectedProduct = this.productService.selectedProduct;
 
   quantity = linkedSignal({
     source: this.selectedProduct,
