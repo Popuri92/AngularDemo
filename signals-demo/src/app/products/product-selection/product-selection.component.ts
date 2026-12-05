@@ -1,8 +1,8 @@
-import { Component, computed, effect, linkedSignal, signal } from '@angular/core';
+import { Component, computed, effect, inject, linkedSignal, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ProductData } from '../product-data';
 import { Product } from '../product';
 import { CurrencyPipe } from '@angular/common';
+import { ProductService } from '../product.service';
 
 @Component({
   selector: 'app-product-selection',
@@ -13,6 +13,8 @@ import { CurrencyPipe } from '@angular/common';
 export class ProductSelectionComponent {
 
   pageTitle = 'Product Selection';
+  private productService = inject(ProductService);
+
   selectedProduct = signal<Product | undefined>(undefined);
 
   quantity = linkedSignal({
@@ -20,7 +22,11 @@ export class ProductSelectionComponent {
     computation: p => 1
   });
 
-  products = signal(ProductData.products);
+  products = this.productService.produtsResource.value;
+  isLoading = this.productService.produtsResource.isLoading;
+  error = this.productService.produtsResource.error;
+  errroMessage = computed(() =>this.error()? this.error()?.message: "");
+  
 
   total = computed(() =>(this.selectedProduct()?.price ?? 0) * this.quantity() );
   color = computed(()=>this.total()>200?'green':'blue');

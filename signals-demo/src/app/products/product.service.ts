@@ -1,4 +1,6 @@
+import { httpResource } from "@angular/common/http";
 import { Injectable } from "@angular/core";
+import { Product } from "./product";
 
 
 @Injectable({
@@ -6,4 +8,6 @@ import { Injectable } from "@angular/core";
 })
 export class ProductService {
   private productsUrl = 'api/products';
+  produtsResource = httpResource<Product[]>(() => this.productsUrl, {defaultValue: []});
 }
+
