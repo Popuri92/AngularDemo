@@ -1,5 +1,5 @@
 import { httpResource } from "@angular/common/http";
-import { Injectable } from "@angular/core";
+import { Injectable, signal } from "@angular/core";
 import { Product } from "./product";
 
 
@@ -8,6 +8,7 @@ import { Product } from "./product";
 })
 export class ProductService {
   private productsUrl = 'api/products';
+  selectedProduct = signal<Product | undefined>(undefined);
   produtsResource = httpResource<Product[]>(() => this.productsUrl, {defaultValue: []});
 }
 
