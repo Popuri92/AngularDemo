@@ -12,3 +12,13 @@ li {
 .top{
   border-top: none;
 }
+
+.filters {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+  gap: 20px;
+}
+.filters button {
+  width: 120px;
+}
