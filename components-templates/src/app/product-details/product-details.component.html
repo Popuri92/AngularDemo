@@ -7,43 +7,21 @@
     <h2>{{ p.name }}</h2>
     <p>{{ p.description }}</p>
     <p>
-      Part Type: 
-      @switch (p.category) {
-        @case ('heads') {
-          <span >Heads</span>
-        }
-        @case ('arms') {
-          <span>Arm</span>
-        }
-        @case ('bases') {
-          <span>Base</span>
-        }
-        @case ('torsos') {
-          <span>Torso</span>
-        }
-        @default {
-          {{p.category}}
-        }
-      }
+      Part Type: {{ p.category | categoryToPartType:true }}
     </p>
     @if (p.productNotes; as notes) {
     <p> Products Notes: {{notes}}</p>
     }
     <p>Available Inventory: {{ availableInventory() }}
-      @if (availableInventory() === 1) {
-      <span class="pill red">Only one left!</span> 
-      } @else if(availableInventory() < 1) {
-      <span class="pill red">Out of stock!</span>
-      }@else if (availableInventory() < 5) {
-      <span class="pill yellow">Hurry! Only {{ availableInventory() }} left!</span>
-      } @else {
-        <span class="pill">Get your Today</span>
-      }
+      <span class="pill" [class.red] = "availableInventory() < 1">
+        {{availableInventory() | i18nPlural: inventoryMap}} 
+      </span> 
+      
     </p>
   </div>
 </div>
 <div class="price">
-  <p [ngClass]="getPriceClasses()">{{ p.price | currency }}</p>
+  <p [ngClass]="getPriceClasses()">{{ p.price | currency:'USD':'symbol' }}</p>
   @if (p.discount > 0) {
   <p>{{ discountedPrice }}</p>
   }
