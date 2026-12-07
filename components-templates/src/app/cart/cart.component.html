@@ -1,0 +1,19 @@
+@let hasCartItems = cartItems().length > 0;
+<h1 class="header">Your Cart</h1>
+@if (hasCartItems) {
+<button class="cta" (click)="checkout.scrollIntoView({ behavior: 'smooth' })">Proceed to Checkout</button>
+}
+<ul>
+  @for (product of cartItems(); track product.id) {
+  <li>
+    <bot-cart-item [product]="product" />
+  </li>
+  } @empty {
+    <h2>you have no items in the Cart</h2>
+  }
+</ul>
+<span #checkout>
+@if (hasCartItems) {
+<button class="cta">Check Out</button>
+}
+</span>
