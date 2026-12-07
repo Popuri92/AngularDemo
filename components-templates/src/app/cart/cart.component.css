@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  padding: 0px 100px;
+}
+
+.header {
+  align-self: center;
+}
+
+li{
+  border-top: 2px solid #999;
+}
+
+.total {
+  margin : 25px 175px 0 0;
+  font-size: 25px;
+  align-self: right;
+  text-align: right;
+}
+
+button.cta {
+  width: 100%;
+}
+
+h2 {
+  text-align: center;
+}
