@@ -3,6 +3,7 @@ import { ProductDetailsComponent } from "../product-details/product-details.comp
 import { IProduct } from '../product.model';
 import allProducts from '../products.json';
 import { FilterByCategoryTypePipe } from '../filter-by-category-type-pipe';
+import { CartService } from '../cart.service';
 
 @Component({
   selector: 'bot-catalog',
@@ -11,9 +12,16 @@ import { FilterByCategoryTypePipe } from '../filter-by-category-type-pipe';
   styleUrl: './catalog.component.css'
 })
 export class CatalogComponent {
+  
+  constructor(private cartService: CartService) { }
+
   products: IProduct[] = allProducts;
 
   categoryFilter: string | null = null;
+
+   addToCart(product: IProduct) {
+    this.cartService.addToCart(product);
+  }
 
   addProduct()
   {
