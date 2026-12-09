@@ -1,0 +1,42 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { CurrencyPipe } from '@angular/common';
+import { ProductService } from '../product.service';
+import { ReviewList } from '../../reviews/review-list/review-list';
+import { fromEvent } from 'rxjs/internal/observable/fromEvent';
+import { map } from 'rxjs/internal/operators/map';
+import { tap } from 'rxjs/internal/operators/tap';
+import { filter } from 'rxjs/internal/operators/filter';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
+@Component({
+  selector: 'app-product-selection',
+  imports: [FormsModule, CurrencyPipe, ReviewList],
+  templateUrl: './product-selection.html',
+  styleUrl: './product-selection.css'
+})
+export class ProductSelection {
+  pageTitle = 'Product Selection';
+  private productService = inject(ProductService);
+
+  showHelp = signal(false);
+  questionMark$ = fromEvent<KeyboardEvent>(document, 'keydown').pipe(
+    map(event => event.key),
+    tap(key => console.log('Key pressed:', key)),
+    filter(key => key === 'Shift' || key === 'Escape'),
+    tap(key => this.showHelp.set(key === 'Shift')),
+    takeUntilDestroyed()
+  );
+  sub = this.questionMark$.subscribe();
+  
+
+  // Signals used by the template
+  selectedProduct = this.productService.selectedProduct;
+
+  // Reference the resource properties
+  products = this.productService.productsResource.value;
+  isLoading = this.productService.productsResource.isLoading;
+  error = this.productService.productsResource.error;
+  errorMessage = computed(() => this.error() ? this.error()?.message : '');
+
+}
